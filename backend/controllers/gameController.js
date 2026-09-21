@@ -1,4 +1,4 @@
-const { GameProgress } = require("../models");
+const { GameProgress, Feedback } = require("../models");
 
 const saveGame = async (req, res) => {
 
@@ -9,6 +9,7 @@ const saveGame = async (req, res) => {
             { userId },
             {
                 currentChapter: req.body.currentChapter,
+                unlockedChapters: req.body.unlockedChapters || [1],
                 hasKey: req.body.hasKey,
                 puzzleSolved: req.body.puzzleSolved,
                 inventory: req.body.inventory,
@@ -18,7 +19,7 @@ const saveGame = async (req, res) => {
                 paintingInspected: req.body.paintingInspected,
                 showKey: req.body.showKey,
             },
-            { new: true, upsert: true }
+            { new: true, upsert: true, setDefaultsOnInsert: true }
         );
         res.status(200).json({ message: "Game Saved", progress });
 
@@ -46,4 +47,25 @@ const loadGame = async (req, res) => {
     }
 };
 
-module.exports = { saveGame, loadGame };
+const saveFeedback = async (req, res) => {
+    try {
+        const { subject, message, rating } = req.body
+        const feedback = await Feedback.create({
+            user: req.user.id,
+            subject, message, rating
+        })
+
+        res.status(200).json({
+            success: true,
+            message: "Feeback submitted Successfully",
+            feedback
+        })
+    } catch (error) {
+        res.status(500).json({
+            success: false, message: error.message
+        })
+
+    }
+}
+
+module.exports = { saveGame, loadGame, saveFeedback };

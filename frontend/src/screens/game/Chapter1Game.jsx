@@ -1,7 +1,10 @@
 import room from "../../assets/images/room1.png";
 import "../../styles/chapter1Game.css";
 import { useEffect, useState, useRef } from "react";
+import BackButton from "../../components/backButton"
+import { useNavigate } from "react-router-dom";
 
+import RotateOverlay from "../../components/rotateOverlay"
 import Objective from "../../components/objective";
 import Popup from "../../components/popUp";
 import hotspots from "../../data/chapter1Hotspots";
@@ -21,6 +24,7 @@ import DeathScreen from "../../components/deathScreen";
 import scream from "../../assets/audio/scream.mp3";
 
 export default function Chapter1Game() {
+    const navigate = useNavigate();
     const dispatch = useDispatch();
     const { popup, hasKey, puzzleSolved, timer, warningShown, diaryRead, paintingInspected, showKey, showGhost } = useSelector(state => state.game);
     const game = useSelector(state => state.game);
@@ -36,18 +40,40 @@ export default function Chapter1Game() {
 
     const screamRef = useRef(new Audio(scream));
 
+    const [showRotate, setShowRotate] = useState(false);
+
+    useEffect(() => {
+        const checkOrientation = () => {
+            const isTouchDevice = navigator.maxTouchPoints > 0;
+            const isPortrait = window.innerHeight > window.innerWidth;
+
+            setShowRotate(isTouchDevice && isPortrait);
+        };
+
+        checkOrientation();
+
+        window.addEventListener("resize", checkOrientation);
+        window.addEventListener("orientationchange", checkOrientation);
+
+        return () => {
+            window.removeEventListener("resize", checkOrientation);
+            window.removeEventListener("orientationchange", checkOrientation);
+        };
+    }, []);
+
     useEffect(() => {
         screamRef.current.preload = "auto";
         screamRef.current.load();
     }, []);
 
     useEffect(() => {
+        if (showRotate) return;
         const timerId = setInterval(() => {
             dispatch(startTimer());
         }, 1000);
 
         return () => clearInterval(timerId);
-    }, [dispatch]);
+    }, [dispatch, showRotate]);
 
     useEffect(() => {
         ambientRef.current.loop = true;
@@ -77,12 +103,10 @@ export default function Chapter1Game() {
             whisperRef.current.pause();
             ambientRef.current.pause();
 
-            // 👇 Sound sabse pehle
             screamRef.current.pause();
             screamRef.current.currentTime = 0;
             screamRef.current.play().catch(console.error);
 
-            // 👇 Fir ghost
             setDeathStage(1);
 
             setTimeout(() => {
@@ -101,6 +125,7 @@ export default function Chapter1Game() {
             try {
                 await saveGame({
                     currentChapter: game.currentChapter,
+                    unlockedChapters: game.unlockedChapters,
                     hasKey: game.hasKey,
                     puzzleSolved: game.puzzleSolved,
                     inventory: game.inventory,
@@ -116,7 +141,7 @@ export default function Chapter1Game() {
             }
         };
         saveProgress();
-    }, [game.currentChapter, game.hasKey, game.puzzleSolved, game.inventory, game.clues, game.diaryRead, game.paintingInspected, game.showKey]);
+    }, [game.currentChapter,game.unlockedChapters, game.hasKey, game.puzzleSolved, game.inventory, game.clues, game.diaryRead, game.paintingInspected, game.showKey]);
 
     const openPopup = (title, text, image, buttonText) => {
         dispatch(
@@ -178,11 +203,12 @@ export default function Chapter1Game() {
                     );
                     return;
                 }
+                dispatch(nextChapter());
+
                 openPopup(
                     "CHAPTER COMPLETE",
                     "The old wooden door slowly opens..."
                 );
-                dispatch(nextChapter());
                 break;
 
             default:
@@ -192,146 +218,157 @@ export default function Chapter1Game() {
     };
     console.log("popup stte", popup)
     return (
-        <div className="game-container">
-            <div className={`room-wrapper ${deathStage > 0 ? "death-mode" : ""}`}>
+        <>
+            {showRotate && <RotateOverlay />}
 
-                <img src={room} className="room-image" alt="" />
+            <div className="game-container">
+                <BackButton />
+                <div className={`room-wrapper ${deathStage > 0 ? "death-mode" : ""}`}>
+
+                    <img src={room} className="room-image" alt="" />
 
 
-                {showKey && !hasKey && (
-                    <img
-                        src={keyImg}
-                        alt="Rusty Key"
-                        className="hidden-key"
-                        onClick={() => {
-                            dispatch(getKey());
-                            dispatch(setShowKey(false))
-                            openPopup(
-                                "RUSTY KEY FOUND",
-                                "This ancient key might open the main door.",
-                                keyImg
-                            );
+                    {showKey && !hasKey && (
+                        <img
+                            src={keyImg}
+                            alt="Rusty Key"
+                            className="hidden-key"
+                            onClick={() => {
+                                dispatch(getKey());
+                                dispatch(setShowKey(false))
+                                openPopup(
+                                    "RUSTY KEY FOUND",
+                                    "This ancient key might open the main door.",
+                                    keyImg
+                                );
 
-                        }}
-                    />
-                )}
+                            }}
+                        />
+                    )}
 
-                <Objective timer={timer} />
-                <Popup
-                    show={popup.show}
-                    title={popup.title}
-                    text={popup.text}
-                    image={popup.image}
-                    buttonText={popup.buttonText}
+                    <Objective timer={timer} />
+                    <Popup
+                        show={popup.show}
+                        title={popup.title}
+                        text={popup.text}
+                        image={popup.image}
+                        buttonText={popup.buttonText}
 
-                    onAction={() => {
-                        console.log("BUTTON CLICKED");
-                        if (popup.buttonText === "Inspect") {
-                            dispatch(setPaintingInspected())
-                            dispatch(
-                                showPopup({
-                                    title: "SECRET REVEALED",
-                                    text: "Secret lies in the painting...",
-                                    image: hotspots.find(
-                                        x => x.id === "painting"
-                                    ).clueImage,
-                                    buttonText: "Continue"
-                                })
-                            );
-                        }
-                        else {
-                            dispatch(hidePopup());
-                            if (popup.title === "⚠ THE GHOST IS NEAR") {
-
-                                whisperRef.current.loop = true;
-                                ambientRef.current.volume = 0.3
-                                whisperRef.current.volume = 0.9;
-                                whisperRef.current.play().catch(() => { });
-                            }
-                        }
-
-                    }}
-                />
-
-                {
-                    puzzleOpen && !puzzleSolved &&
-                    <div className="puzzle">
-
-                        <h4>☠ HIDDEN LOCK ☠</h4>
-
-                        <p>
-                            Only the chosen numbers shall break
-                            <br />
-                            the ancient seal...
-                        </p>
-
-                        <div className="code-box">
-
-                            <input
-                                type="password"
-                                className="horror-input"
-                                value={code}
-                                onChange={(e) => setCode(e.target.value)}
-                                placeholder="•••"
-                                maxLength={3}
-                            />
-
-                        </div>
-
-                        <button onClick={() => {
-                            if (code === "731") {
-                                dispatch(solvePuzzle());
-                                setPuzzleOpen(false);
-                                dispatch(setShowKey(true))
+                        onAction={() => {
+                            console.log("BUTTON CLICKED");
+                            if (popup.buttonText === "Inspect") {
+                                dispatch(setPaintingInspected())
                                 dispatch(
                                     showPopup({
-                                        title: "LOCK OPENED",
-                                        text: "CLICK...\n\nThe hidden compartment opens."
+                                        title: "SECRET REVEALED",
+                                        text: "Secret lies in the painting...",
+                                        image: hotspots.find(
+                                            x => x.id === "painting"
+                                        ).clueImage,
+                                        buttonText: "Continue"
                                     })
                                 );
                             }
                             else {
-                                dispatch(
-                                    showPopup({
-                                        title: "WRONG CODE",
-                                        text: "Nothing happens..."
-                                    })
-                                );
+                                dispatch(hidePopup());
+                                if (popup.title === "⚠ THE GHOST IS NEAR") {
+
+                                    whisperRef.current.loop = true;
+                                    ambientRef.current.volume = 0.3
+                                    whisperRef.current.volume = 0.9;
+                                    whisperRef.current.play().catch(() => { });
+                                }
                             }
-                        }}>🔓 UNLOCK
-                        </button>
 
-                    </div>
-                }
+                            if (popup.title === "CHAPTER COMPLETE") {
+                                dispatch(hidePopup());
+                                navigate("/chapter2");
+                                return;
+                            }
 
-                <svg className="hotspot-layer" viewBox="0 0 1365 768" preserveAspectRatio="none">
-                    {
-                        hotspots.map((spot) => (
-                            <rect
-                                key={spot.id}
-                                className="svg-hotspot"
-                                x={spot.x}
-                                y={spot.y}
-                                width={spot.width}
-                                height={spot.height}
-                                onClick={() => handleHotspotClick(spot)}
-                            />
-                        ))
-                    }
-                </svg>
-                {deathStage === 2 && <DeathScreen />}
-            </div>
-            {deathStage === 1 && (
-                <div className="ghost-jumpscare">
-
-                    <img
-                        src={ghostFrame === 1 ? ghost1 : ghost2}
-                        alt="Ghost"
-                        className={ghostFrame === 1 ? "ghost-far" : "ghost-close"}
+                        }}
                     />
 
+                    {
+                        puzzleOpen && !puzzleSolved &&
+                        <div className="puzzle">
+
+                            <h4>☠ HIDDEN LOCK ☠</h4>
+
+                            <p>
+                                Only the chosen numbers shall break
+                                <br />
+                                the ancient seal...
+                            </p>
+
+                            <div className="code-box">
+
+                                <input
+                                    type="password"
+                                    className="horror-input"
+                                    value={code}
+                                    onChange={(e) => setCode(e.target.value)}
+                                    placeholder="•••"
+                                    maxLength={3}
+                                />
+
+                            </div>
+
+                            <button onClick={() => {
+                                if (code === "731") {
+                                    dispatch(solvePuzzle());
+                                    setPuzzleOpen(false);
+                                    dispatch(setShowKey(true))
+                                    dispatch(
+                                        showPopup({
+                                            title: "LOCK OPENED",
+                                            text: "CLICK...\n\nThe hidden compartment opens."
+                                        })
+                                    );
+                                }
+                                else {
+                                    dispatch(
+                                        showPopup({
+                                            title: "WRONG CODE",
+                                            text: "Nothing happens..."
+                                        })
+                                    );
+                                }
+                            }}>🔓 UNLOCK
+                            </button>
+
+                        </div>
+                    }
+
+                    <svg className="hotspot-layer" viewBox="0 0 1365 768" preserveAspectRatio="none">
+                        {
+                            hotspots.map((spot) => (
+                                <rect
+                                    key={spot.id}
+                                    className="svg-hotspot"
+                                    x={spot.x}
+                                    y={spot.y}
+                                    width={spot.width}
+                                    height={spot.height}
+                                    onClick={() => handleHotspotClick(spot)}
+                                />
+                            ))
+                        }
+                    </svg>
+                    {deathStage === 2 && <DeathScreen />}
                 </div>
-            )}
-        </div>
+                {deathStage === 1 && (
+                    <div className="ghost-jumpscare">
+
+                        <img
+                            src={ghostFrame === 1 ? ghost1 : ghost2}
+                            alt="Ghost"
+                            className={ghostFrame === 1 ? "ghost-far" : "ghost-close"}
+                        />
+
+                    </div>
+                )}
+            </div>
+        </>
     );
 }

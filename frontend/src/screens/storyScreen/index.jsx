@@ -4,6 +4,7 @@ import { CustomButton } from "../../components/customButton";
 import { useNavigate } from "react-router-dom";
 import { useEffect } from "react";
 import '../../styles/StoryScreen.css'
+import BackButton from "../../components/backButton"
 import typingSound from "../../assets/audio/typingSound.mp3";
 
 export const StoryScreen = () => {
@@ -30,6 +31,7 @@ export const StoryScreen = () => {
     }, []);
     return (
         <div className="parent">
+            <BackButton/>
             <div className="storyPage">
                 <div className="storyCard">
                     <h2>THE STORY</h2>

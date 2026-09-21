@@ -6,7 +6,9 @@ const initialState = {
     hasKey: false,
     puzzleSolved: false,
     currentChapter: 1,
-    timer: 10,
+    unlockedChapters: [1],
+
+    timer: 180,
     diaryRead: false,
     paintingInspected: false,
     showKey: false,
@@ -19,7 +21,7 @@ const initialState = {
     },
     warningShown: false,
     gameOver: false,
-    showGhost:false
+    showGhost: false
 }
 
 const gameSlice = createSlice({
@@ -45,7 +47,11 @@ const gameSlice = createSlice({
             state.puzzleSolved = true
         },
         nextChapter: (state) => {
-            state.currentChapter += 1
+            state.currentChapter += 1;
+
+            if (!state.unlockedChapters.includes(state.currentChapter)) {
+                state.unlockedChapters.push(state.currentChapter);
+            }
         },
         showPopup: (state, action) => {
             state.popup.show = true;
@@ -88,7 +94,11 @@ const gameSlice = createSlice({
             state.gameOver = true
         },
         loadGameState: (state, action) => {
+
             state.currentChapter = action.payload.currentChapter;
+
+            state.unlockedChapters = action.payload.unlockedChapters || [1];
+
             state.hasKey = action.payload.hasKey;
             state.puzzleSolved = action.payload.puzzleSolved;
             state.inventory = action.payload.inventory;
@@ -98,14 +108,19 @@ const gameSlice = createSlice({
             state.diaryRead = action.payload.diaryRead;
             state.paintingInspected = action.payload.paintingInspected;
             state.showKey = action.payload.showKey;
-
         },
-        setShowGhost:(state)=>{
-            state.showGhost=true
+        setShowGhost: (state) => {
+            state.showGhost = true
         },
-        resetGame: () => initialState
+        resetGame: (state) => {
+            return {
+                ...initialState,
+                currentChapter: 1,
+                unlockedChapters: state.unlockedChapters
+            };
+        }
     }
 })
 
-export const { addItem, addClue, getKey, solvePuzzle, nextChapter, showPopup, hidePopup, startTimer, resetTimer, showWarning,setDiaryRead,setPaintingInspected,setShowKey, setGameOver, resetGame, loadGameState ,showGhost,setShowGhost} = gameSlice.actions
+export const { addItem, addClue, getKey, solvePuzzle, nextChapter, showPopup, hidePopup, startTimer, resetTimer, showWarning, setDiaryRead, setPaintingInspected, setShowKey, setGameOver, resetGame, loadGameState, showGhost, setShowGhost } = gameSlice.actions
 export default gameSlice.reducer;

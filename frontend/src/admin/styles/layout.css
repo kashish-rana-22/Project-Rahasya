@@ -14,11 +14,16 @@ body{
 }
 
 .main-content{
-    margin-left:260px;
-    width:calc(100% - 260px);
+    margin-left:280px;       
+    width:calc(100% - 280px);  
     min-height:100vh;
+    overflow-y:auto;
+    display:flex;
+    flex-direction:column;
 }
 
 .page-content{
+    flex:1;
     padding:30px;
+    
 }

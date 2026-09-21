@@ -1,0 +1,419 @@
+/* ================================================= */
+/* GAME CONTAINER */
+/* ================================================= */
+
+.game-container {
+    width: 100vw;
+    height: 100vh;
+    background: black;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+}
+
+
+/* ================================================= */
+/* ROOM */
+/* ================================================= */
+
+.room-wrapper {
+    position: relative;
+
+    width: 100vw;
+    height: 100vh;
+
+    overflow: hidden;
+}
+
+
+.room-image {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    animation: breathing 8s ease-in-out infinite;
+}
+
+
+/* ================================================= */
+/* HOTSPOTS */
+/* ================================================= */
+
+.hotspot-layer {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 50;
+}
+
+
+.svg-hotspot {
+    fill: transparent;
+    stroke: none;
+
+    cursor: pointer;
+}
+
+
+/* ================================================= */
+/* OBJECTIVE */
+/* ================================================= */
+
+.objective {
+    position: absolute;
+
+    top: 20px;
+    left: 20px;
+
+    width: 300px;
+
+    padding: 15px;
+
+    background: rgba(0, 0, 0, .75);
+
+    color: white;
+
+    border-radius: 10px;
+
+    z-index: 100;
+}
+
+
+/* ================================================= */
+/* INVENTORY */
+/* ================================================= */
+
+.inventory {
+    position: absolute;
+
+    top: 20px;
+    right: 20px;
+
+    width: 220px;
+    min-height: 140px;
+
+    padding: 15px;
+
+    background: rgba(0, 0, 0, .75);
+
+    color: white;
+
+    border: 2px solid #666;
+
+    border-radius: 10px;
+
+    z-index: 100;
+}
+
+
+/* ================================================= */
+/* POPUP */
+/* ================================================= */
+
+.popup-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    background: rgba(0, 0, 0, .65);
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 999;
+}
+
+
+.popup {
+    width: 350px;
+
+    background: #1b1b1b;
+
+    color: white;
+
+    padding: 25px;
+
+    border-radius: 10px;
+
+    text-align: center;
+}
+
+
+/* ================================================= */
+/* DEATH MODE */
+/* ================================================= */
+
+.death-mode {
+
+    filter:
+        brightness(.4)
+        contrast(1.35);
+
+    animation:
+        heartbeat .7s ease-in-out 2;
+}
+
+
+/* ================================================= */
+/* GHOST JUMPSCARE */
+/* ================================================= */
+
+.ghost-jumpscare {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 999999;
+
+    background: black;
+
+    overflow: hidden;
+}
+
+
+.ghost-jumpscare img {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+
+.ghost-far {
+
+    animation:
+        ghostAppear .25s linear forwards;
+}
+
+
+.ghost-close {
+
+    animation:
+        ghostAttack .55s ease-out forwards,
+        ghostShake .05s 12;
+}
+
+
+/* ================================================= */
+/* ANIMATIONS */
+/* ================================================= */
+
+@keyframes ghostAppear {
+
+    from {
+        opacity: 0;
+        transform: scale(.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+@keyframes ghostAttack {
+
+    from {
+        transform: scale(1);
+
+        filter:
+            brightness(.8);
+    }
+
+    to {
+        transform: scale(1.18);
+
+        filter:
+            brightness(1.25)
+            contrast(1.3);
+    }
+}
+
+
+@keyframes ghostShake {
+
+    0% {
+        transform: translate(0);
+    }
+
+    25% {
+        transform: translate(-3px, 2px);
+    }
+
+    50% {
+        transform: translate(3px, -2px);
+    }
+
+    75% {
+        transform: translate(-2px, 3px);
+    }
+
+    100% {
+        transform: translate(0);
+    }
+}
+
+
+@keyframes heartbeat {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.01);
+    }
+}
+
+
+@keyframes breathing {
+
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.015);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+
+/* ================================================= */
+/* MOBILE */
+/* ================================================= */
+
+@media(max-width: 768px) {
+
+    .objective {
+
+        width: 180px;
+
+        font-size: 12px;
+    }
+
+
+    .inventory {
+
+        width: 150px;
+
+        font-size: 12px;
+    }
+
+
+    .popup {
+
+        width: 90%;
+    }
+}
+
+
+/* ================================================= */
+/* LANDSCAPE MOBILE */
+/* ================================================= */
+
+@media screen
+and (max-height: 500px)
+and (orientation: landscape) {
+
+    .inspect-screen {
+
+        width: 95vw;
+        height: 95vh;
+
+        display: flex;
+
+        justify-content: center;
+        align-items: center;
+
+        overflow: hidden;
+    }
+
+
+    .inspect-image {
+
+        width: auto;
+
+        height: 75vh;
+
+        max-width: 45vw;
+
+        max-height: none;
+
+        object-fit: contain;
+    }
+}
+
+
+/* ================================================= */
+/* LANDSCAPE OBJECTIVE */
+/* ================================================= */
+
+@media screen
+and (orientation: landscape)
+and (max-height: 500px) {
+
+    .objective {
+
+        top: 10px;
+
+        left: 50%;
+
+        transform: translateX(-50%);
+
+        width: 92%;
+
+        max-width: 520px;
+
+        padding: 10px 14px;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: space-between;
+
+        gap: 15px;
+    }
+
+
+    .objective h3,
+    .objective h4 {
+
+        font-size: 18px;
+
+        margin: 0;
+    }
+
+
+    .objective p,
+    .objective span {
+
+        font-size: 14px;
+    }
+}

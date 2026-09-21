@@ -1,0 +1,173 @@
+/* ===========================
+   PROFILE PAGE
+=========================== */
+
+.profile-page {
+  min-height: calc(100vh - 70px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  background: #0a0a0a;
+}
+
+/* ===========================
+   CARD
+=========================== */
+
+.profile-card {
+  width: 100%;
+  max-width: 580px;
+  background: #171717 !important;
+  border: 1px solid #2d2d2d !important;
+  border-radius: 18px !important;
+  overflow: hidden;
+  box-shadow:
+    0 0 20px rgba(170, 0, 0, .25),
+    0 0 70px rgba(80, 0, 0, .15);
+}
+
+/* ===========================
+   HEADER
+=========================== */
+
+.profile-header {
+  background: linear-gradient(180deg, #2b0000, #140000);
+  padding: 35px 30px;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 0, 0, .15);
+}
+
+.profile-avatar {
+  font-size: 90px;
+  color: #640f0f;
+  margin-bottom: 12px;
+  filter: drop-shadow(0 0 2px rgba(255, 0, 0, .6));
+}
+
+.profile-header h2 {
+  color: #fff;
+  font-size: 30px;
+  margin-bottom: 6px;
+  letter-spacing: 1px;
+}
+
+.profile-header p {
+  color: #b6b6b6;
+  margin: 0;
+}
+
+/* ===========================
+   BODY
+=========================== */
+
+.profile-card .card-body {
+  padding: 30px;
+  background: #171717;
+}
+
+/* ===========================
+   LABELS
+=========================== */
+
+.profile-card label {
+  color: #efefef;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+/* ===========================
+   INPUTS
+=========================== */
+
+.profile-card .form-control {
+  height: 50px;
+  background: #101010 !important;
+  border: 1px solid #3b3b3b !important;
+  color: white !important;
+  border-radius: 10px;
+  padding: 0 15px;
+  transition: .3s;
+}
+
+.profile-card .form-control::placeholder {
+  color: #777;
+}
+
+.profile-card .form-control:focus {
+  background: #151515 !important;
+  color: white !important;
+  border-color: #b40000 !important;
+  box-shadow: 0 0 10px rgba(180, 0, 0, .35) !important;
+}
+
+/* ===========================
+   BUTTON
+=========================== */
+
+.profile-btn {
+  width: 100%;
+  height: 50px;
+  border: none !important;
+  border-radius: 10px !important;
+  margin-top: 10px;
+
+  background: linear-gradient(135deg, #700000, #680a0a) !important;
+
+  color: white !important;
+  font-size: 17px;
+  font-weight: 600;
+
+  transition: .3s;
+}
+
+.profile-btn:hover {
+  background: linear-gradient(135deg, #940000, #d80000) !important;
+  transform: translateY(-2px);
+
+  box-shadow: 0 0 18px rgba(255, 0, 0, .45);
+}
+
+/* ===========================
+   LOADER
+=========================== */
+
+.profile-loader {
+  min-height: calc(100vh - 70px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #0a0a0a;
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media (max-width:768px) {
+
+  .profile-page {
+    padding: 20px;
+  }
+
+  .profile-card {
+    max-width: 100%;
+  }
+
+  .profile-header {
+    padding: 28px 20px;
+  }
+
+  .profile-avatar {
+    font-size: 70px;
+  }
+
+  .profile-header h2 {
+    font-size: 24px;
+  }
+
+  .profile-card .card-body {
+    padding: 22px;
+  }
+
+}

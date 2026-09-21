@@ -1,6 +1,7 @@
 import axios from 'axios'
 import "../../styles/auth.css";
 import menuVideo from "../../assets/videos/menuBgVdo.mp4";
+import { showSuccess,showError } from "../../utils/toast";
 
 import { Link, useNavigate } from "react-router-dom";
 
@@ -45,8 +46,9 @@ const Signup = () => {
                 const response=await axios.post("http://localhost:3000/api/auth/signup",values)
                 console.log(response.data)
                 navigate('/login')
+                showSuccess("Signup Successfull")
             }catch(error){
-                alert(error.response.data.message)
+                showError(error.response.data.message)
             }
         }
     });
@@ -86,7 +88,7 @@ const Signup = () => {
                             type="submit"
                             className="authBtn"
                         >
-                            BEGIN THE CURSE
+                            Begin The Curse
                         </button>
                     </form>
                     <div className="authBottom">

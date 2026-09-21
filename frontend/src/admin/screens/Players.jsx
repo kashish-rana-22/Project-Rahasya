@@ -78,70 +78,44 @@ const Players = () => {
     return (
 
         <div className="container-fluid py-4">
-
             <div className="mb-4">
-
                 <div className="d-flex justify-content-between align-items-center">
-
                     <div>
-
-                        <h2 className="text-white mb-1">
-                            Players
-                        </h2>
-
                         <p className="text-secondary m-0">
                             {filteredPlayers.length} Registered Players
                         </p>
 
                     </div>
-
                 </div>
 
                 <div className="search-box mt-4">
-
                     <FaSearch />
-
                     <input
                         type="text"
                         placeholder="Search by username or email..."
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
                     />
-
                 </div>
-
             </div>
 
             <div className="row g-4">
-
                 {filteredPlayers.map((player) => (
-
                     <div className="col-xl-5 col-lg-6" key={player._id}>
-
                         <div className="card player-card h-100">
-
                             <div className="card-body">
-
                                 <div className="d-flex align-items-center mb-3">
-
                                     <div className="player-avatar">
-
                                         {player.username.charAt(0).toUpperCase()}
-
                                     </div>
-
                                     <div className="ms-3">
-
                                         <h5 className="mb-1 text-white">
                                             {player.username}
                                         </h5>
-
                                         <small className="text-secondary">
                                             {player.email}
                                         </small>
-
                                     </div>
-
                                 </div>
 
                                 <div className="player-info">
@@ -150,18 +124,13 @@ const Players = () => {
                                         <strong>
                                             {new Date(player.createdAt).toLocaleDateString()}
                                         </strong>
-
                                     </p>
-
                                     <p>
-
                                         <span>Role</span>
                                         <strong>{player.role}</strong>
-
                                     </p>
 
                                 </div>
-
                                 <div className="d-flex gap-2 mt-4">
 
                                     <button
@@ -184,11 +153,8 @@ const Players = () => {
 
             </div>
             {showModal && selectedPlayer && (
-
                 <div className="player-modal-overlay">
-
                     <div className="player-modal">
-
                         <button
                             className="close-btn"
                             onClick={() => setShowModal(false)}
@@ -203,7 +169,6 @@ const Players = () => {
                         </h3>
 
                         <div className="player-details">
-
                             <div>
                                 <span>Email</span>
                                 <p>{selectedPlayer.email}</p>

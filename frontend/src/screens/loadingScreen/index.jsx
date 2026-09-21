@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import '../../styles/LoadingScreen.css'
+import BackButton from "../../components/backButton"
+
 import loadingBg from '../../assets/images/loadingBg.png'
 
 export const LoadingScreen = () => {
@@ -28,6 +30,8 @@ export const LoadingScreen = () => {
         <div className="loadingContainer" style={{
             backgroundImage: `url(${loadingBg})`
         }}>
+            <BackButton />
+
             <h1>RAHASYA</h1>
             <h3>Loading... {progress}%</h3>
             <div className="progressBar">

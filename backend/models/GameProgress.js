@@ -14,6 +14,11 @@ const gameProgressSchema = new mongoose.Schema({
         default: 1
     },
 
+    unlockedChapters: {
+        type: [Number],
+        default: [1]
+    },
+
     hasKey: {
         type: Boolean,
         default: false
@@ -38,6 +43,7 @@ const gameProgressSchema = new mongoose.Schema({
         type: Number,
         default: 300
     },
+
     diaryRead: {
         type: Boolean,
         default: false
@@ -51,7 +57,7 @@ const gameProgressSchema = new mongoose.Schema({
     showKey: {
         type: Boolean,
         default: false
-    },
+    }
 
 }, { timestamps: true });
 

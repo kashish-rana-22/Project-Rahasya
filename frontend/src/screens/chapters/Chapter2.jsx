@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "../../styles/ChaptersStyles/Chapter1.css";
+import BackButton from "../../components/backButton"
 
 const Chapter2 = () => {
   const navigate = useNavigate();
@@ -15,6 +16,7 @@ const Chapter2 = () => {
 
   return (
     <div className="chapter1">
+      <BackButton/>
       <h1>CHAPTER II</h1>
       <p>abc</p>
     </div>

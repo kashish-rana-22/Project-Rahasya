@@ -99,90 +99,61 @@
 }
 
 .authInput:focus{
-
     background:#111 !important;
-
     border-color:#8B0000;
-
     box-shadow:0 0 12px rgba(139,0,0,.6);
-
 }
 
 .errorText{
-
     color:#ff5c5c;
-
     font-size:13px;
-
     margin-top:6px;
-
 }
 
 .authBtn{
-
     width:100%;
-
     padding:14px;
-
     background:transparent;
-
     border:1px solid #333;
-
     color:#ddd;
-
     font-size:17px;
-
     letter-spacing:3px;
-
     transition:.3s;
-
     cursor:pointer;
-
     margin-top:10px;
-
 }
 
 .authBtn:hover{
-
     background:#400000;
-
     border-color:#a00000;
-
     color:white;
-
     box-shadow:0 0 18px #8B0000;
-
 }
 
 .authBottom{
-
     text-align:center;
-
     margin-top:22px;
-
     color:#999;
-
     font-size:16px;
-
 }
 
 .authBottom a{
-
     color:#c84d4d;
-
     text-decoration:none;
-
 }
 
 .authBottom a:hover{
-
     color:white;
-
 }
 
 input{
     background:#111 !important;
     color:#ddd !important;
+}
+.authCard form {
+    display: flex;
+    flex-direction: column;
+    gap: 0px;
 }
 
 input::placeholder{
@@ -191,37 +162,23 @@ input::placeholder{
 @media(max-width:768px){
 
     .authCard{
-
         width:320px;
-
     }
-
 }
 
 @media(max-width:480px){
-
     .authTitle{
-
         font-size:38px;
-
         letter-spacing:5px;
-
     }
 
     .authQuote{
-
         font-size:14px;
-
         text-align:center;
-
     }
 
     .authCard{
-
         width:90%;
-
         padding:18px;
-
     }
-
 }

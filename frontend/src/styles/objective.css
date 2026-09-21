@@ -118,37 +118,70 @@
     border-color:#920000;
 }
 
-/* Mobile */
-
-@media(max-width:768px){
+/* Mobile Portrait Only */
+@media (max-width:768px) and (orientation:portrait){
 
 .top-hud{
-
-width:95%;
-
-height:auto;
-
-padding:15px;
-
-flex-direction:column;
-
-gap:15px;
-
+    width:95%;
+    height:auto;
+    padding:15px;
+    flex-direction:column;
+    gap:15px;
 }
 
 .hud-objective,
 .hud-inventory{
-
-width:100%;
-
-justify-content:center;
-
+    width:100%;
+    justify-content:center;
 }
 
 .hud-timer{
+    font-size:24px;
+}
 
-font-size:24px;
+}
 
+/* Mobile Landscape */
+@media (max-height:500px) and (orientation:landscape){
+
+.top-hud{
+    width:92%;
+    max-width:700px;
+
+    height:48px;
+
+    padding:0 15px;
+
+    flex-direction:row;
+
+    gap:12px;
+}
+
+.hud-objective{
+    width:55%;
+    font-size:14px;
+}
+
+.hud-objective svg{
+    font-size:18px;
+}
+
+.hud-timer{
+    font-size:24px;
+    gap:6px;
+}
+
+.hud-timer svg{
+    font-size:22px;
+}
+
+.hud-inventory{
+    width:auto;
+    font-size:14px;
+}
+
+.hud-inventory svg{
+    font-size:18px;
 }
 
 }

@@ -1,4 +1,6 @@
 import '../../styles/MenuScreen.css'
+import { showSuccess,showError } from "../../utils/toast";
+
 import menuVideo from '../../assets/videos/menuBgVdo.mp4'
 import { CustomButton } from "../../components/customButton";
 import { useNavigate } from 'react-router-dom';
@@ -23,7 +25,7 @@ export const Menu = () => {
                 navigate("/chapter3");
             }
         } catch (error) {
-            alert("No saved game found");
+            showError("No saved game found");
         }
     }
 
@@ -37,10 +39,21 @@ export const Menu = () => {
             pathname: '/loading'
         })
     }
+    const handleChapters=()=>{
+        navigate({
+            pathname:"/chapters"
+        })
+    }
+    const handleFeedback=()=>{
+        navigate({
+            pathname:"/feedback"
+        })
+    }
     const handleExit = () => {
         localStorage.removeItem("token")
 
         navigate('/login')
+        showSuccess("Logged out successfully")
     }
     return (
         <div className='parentDiv' >
@@ -60,8 +73,8 @@ export const Menu = () => {
                     <CustomButton className="btn" text="Continue" onClick={handleContinue} />
                     <CustomButton className="btn" text="Story" onClick={handleStory} />
                     <CustomButton className="btn" text="New Game" onClick={handleNewGame} />
-                    <CustomButton className="btn" text="Chapters" />
-                    <CustomButton className="btn" text="Feedback" />
+                    <CustomButton className="btn" text="Chapters" onClick={handleChapters}/>
+                    <CustomButton className="btn" text="Feedback" onClick={handleFeedback} />
                     <CustomButton className="btn" text="Exit Game" onClick={handleExit} />
                 </div>
             </div>

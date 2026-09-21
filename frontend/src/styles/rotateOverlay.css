@@ -1,0 +1,164 @@
+.rotate-overlay{
+    position:fixed;
+    inset:0;
+    z-index:999999;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+    radial-gradient(circle at center,#120000,#000 75%);
+    padding:20px;
+}
+
+.overlay-card{
+
+    width:360px;
+    max-width:95%;
+
+    background:rgba(15,15,15,.92);
+
+    border:1px solid #7a0000;
+    border-radius:12px;
+
+    padding:35px 25px;
+
+    box-shadow:
+    0 0 40px rgba(120,0,0,.45),
+    inset 0 0 25px rgba(120,0,0,.15);
+
+    text-align:center;
+
+    color:white;
+}
+
+.overlay-card h1{
+
+    color:#ff4b4b;
+    font-size:32px;
+    letter-spacing:4px;
+    font-family:Georgia,serif;
+    margin-bottom:35px;
+
+    text-shadow:0 0 12px red;
+}
+
+.overlay-icons{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    gap:25px;
+}
+
+.icon-box{
+
+    flex:1;
+}
+
+.icon{
+
+    font-size:65px;
+    color:#ff4444;
+
+    filter:drop-shadow(0 0 12px red);
+}
+
+.rotate{
+
+    animation:spinPhone 2s infinite ease-in-out;
+}
+
+.icon-box h3{
+
+    margin-top:18px;
+    font-size:18px;
+    color:#f2d2b2;
+
+    letter-spacing:2px;
+}
+
+.icon-box p{
+
+    margin-top:10px;
+    color:#bdbdbd;
+
+    font-size:14px;
+
+    line-height:1.5;
+}
+
+.divider{
+
+    width:1px;
+    height:180px;
+
+    background:#5a0000;
+}
+
+.overlay-footer{
+
+    margin-top:35px;
+
+    padding:12px;
+
+    background:#4a0a0a;
+
+    color:#f4d4a7;
+
+    letter-spacing:1px;
+
+    border-radius:5px;
+}
+
+@keyframes spinPhone{
+
+    0%{
+        transform:rotate(0);
+    }
+
+    50%{
+        transform:rotate(90deg);
+    }
+
+    100%{
+        transform:rotate(0);
+    }
+
+}
+
+@media(max-width:480px){
+
+.overlay-card{
+
+    padding:28px 18px;
+}
+
+.overlay-card h1{
+
+    font-size:24px;
+}
+
+.icon{
+
+    font-size:50px;
+}
+
+.icon-box h3{
+
+    font-size:15px;
+}
+
+.icon-box p{
+
+    font-size:12px;
+}
+
+.divider{
+
+    height:150px;
+}
+
+}

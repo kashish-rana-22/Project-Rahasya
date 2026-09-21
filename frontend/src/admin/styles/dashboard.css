@@ -1,39 +1,79 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap');
+.dashboard{
+    color:white;
+}
 
-*{
+.dash-card{
+    background:#171717 !important;
+    border:1px solid rgba(255,255,255,.08) !important;
+    border-radius:16px !important;
+    transition:.3s;
+}
+
+.dash-card:hover{
+    transform:translateY(-5px);
+    border-color:#5e0303 !important;
+    box-shadow:0 0 20px rgba(220,20,60,.25);
+}
+
+.dash-card .card-body{
+    padding:25px;
+}
+
+.dash-card p{
+    color:#9c9c9c;
+    margin-bottom:10px;
+    font-size:15px;
+}
+
+.dash-card h2{
+    color:white;
+    font-size:34px;
+    font-weight:700;
     margin:0;
-    padding:0;
-    box-sizing:border-box;
 }
+.chart-card{
 
-body{
+    margin-top:10px;
 
-    font-family:Poppins,sans-serif;
+    background:#171717;
 
-    background:black;
+    border:1px solid rgba(255,255,255,.08);
 
-}
+    border-radius:18px;
 
-.admin-bg{
-
-    min-height:100vh;
-
-    background:
-    linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.75)),
-    url("../../assets/images/admin-bg.jpg");
-
-    background-size:cover;
-
-    background-position:center;
-
-    background-attachment:fixed;
+    padding:22px;
 
 }
 
-.overlay{
+.chart-title{
 
-    min-height:100vh;
+    color:#fff;
 
-    backdrop-filter:blur(6px);
+    font-weight:600;
 
+    margin-bottom:20px;
+
+}
+
+.recharts-tooltip-wrapper{
+
+    outline:none;
+
+}
+.card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:18px;
+}
+
+.card-icon{
+    font-size:24px;
+    color:#5e0303;
+    opacity:.9;
+}
+
+.card-icon:hover{
+    transform:scale(1.08);
+    transition:.3s;
 }

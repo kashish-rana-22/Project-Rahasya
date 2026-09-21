@@ -1,34 +1,86 @@
-import Sidebar from "../components/Sidebar";
-import Navbar from "../components/Navbar";
-import "../styles/dashboard.css";
+import { Container, Row, Col, Card } from "react-bootstrap";
+import { FaUsers, FaGamepad, FaBookOpen, FaCheckCircle, } from "react-icons/fa";
+
+import "../../admin/styles/dashboard.css";
+import PlayerActivityChart from "../components/PlayerActivityChart";
+import DashboardCard from "../components/DashboardCard";
+import { useEffect, useState } from "react";
+import axios from "axios";
 
 const Dashboard = () => {
+  const [stats, setStats] = useState({ totalPlayers: 0, gamesPlayed: 0, chapters: 0, completion: 0 });
+
+  useEffect(() => {
+    fetchDashboard();
+  }, []);
+
+  const fetchDashboard = async () => {
+    try {
+      const token = localStorage.getItem("token");
+
+      const res = await axios.get(
+        "http://localhost:3000/api/admin/dashboard",
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      setStats(res.data);
+
+    } catch (err) {
+      console.log(err);
+    }
+  };
   return (
-    <div className="admin-bg">
+    <Container fluid className="dashboard py-4">
 
-      <div className="overlay">
+      <Row className="g-4">
 
-        <div className="container-fluid">
+        <Col xl={3} lg={6} md={6} sm={6} xs={12}>
+          <DashboardCard
+            title="Total Players"
+            value={stats.totalPlayers}
+            icon={<FaUsers />}
+          />
+        </Col>
 
-          <div className="row">
+        <Col xl={3} lg={6} md={6} sm={6} xs={12}>
+          <DashboardCard
+            title="Games Played"
+            value={stats.gamesPlayed}
+            icon={<FaGamepad />}
+          />
+        </Col>
 
-            <div className="col-lg-10">
+        <Col xl={3} lg={6} md={6} sm={6} xs={12}>
+          <DashboardCard
+            title="Chapters"
+            value={stats.chapters}
+            icon={<FaBookOpen />}
+          />
+        </Col>
 
-              <div className="container py-4">
+        <Col xl={3} lg={6} md={6} sm={6} xs={12}>
+          <DashboardCard
+            title="Completion"
+            value={`${stats.completion + "%"} `}
+            icon={<FaCheckCircle />}
+          />
+        </Col>
 
-                {/* Cards baad me */}
+      </Row>
 
-              </div>
+      <Row className="mt-4">
+        <Col lg={12}>
+          <PlayerActivityChart />
+        </Col>
+      </Row>
 
-            </div>
 
-          </div>
+    </Container>
 
-        </div>
-
-      </div>
-
-    </div>
   );
 };
 

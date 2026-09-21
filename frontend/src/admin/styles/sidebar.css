@@ -32,7 +32,7 @@ color:white;
 
 text-align:center;
 
-text-shadow:0 0 15px crimson;
+text-shadow:0 0 25px #c80909;
 
 }
 
@@ -86,7 +86,7 @@ transform:translateX(8px);
 
 background:rgba(255,0,0,.16);
 
-border-left:4px solid crimson;
+border-left:4px solid #5e0303;
 
 color:white;
 
@@ -96,7 +96,7 @@ color:white;
 
 margin-top:auto;
 
-background:#7a1010;
+background:#5e0303;
 
 border:none;
 
@@ -112,6 +112,45 @@ transition:.3s;
 
 .logout-btn:hover{
 
-background:crimson;
+background:#890303;
 
+}
+.mobile-sidebar{
+    background: rgba(8,8,8,.45) !important;
+    backdrop-filter: blur(18px);
+    color: white;
+    width: 280px !important;
+}
+
+.mobile-sidebar .offcanvas-body{
+    padding: 35px 20px;
+    display: flex;
+    flex-direction: column;
+    background: transparent;
+}
+
+.mobile-sidebar .offcanvas-header{
+    background: transparent;
+    border-bottom: none;
+}
+
+.mobile-sidebar .btn-close{
+    filter: invert(1);   
+}
+
+
+@media (max-width:991px){
+
+    .sidebar{
+        display:none;
+    }
+
+    .main-content{
+        margin-left:0 !important;
+        width:100% !important;
+    }
+
+    .page-content{
+        padding:20px;
+    }
 }

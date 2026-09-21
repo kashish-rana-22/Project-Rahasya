@@ -409,28 +409,6 @@
 
 }
 
-/* .blood-video {
-
-  position: fixed;
-
-  inset: 0;
-
-  z-index: 999999;
-
-  background: black;
-
-}
-
-.blood-video video {
-
-  width: 100%;
-
-  height: 100%;
-
-  object-fit: cover;
-
-} */
-
 @keyframes redFlash {
 
   0% {
@@ -518,6 +496,62 @@
 
   .puzzle button {
     width: 200px;
+  }
+
+}
+
+@media screen and (max-height: 500px) and (orientation: landscape) {
+
+  .inspect-screen{
+    width:95vw;
+    height:95vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    overflow:hidden;
+  }
+
+  .inspect-image{
+    width:auto;
+    height:75vh;    
+    max-width:45vw; 
+    max-height:none;
+
+    object-fit:contain;
+  }
+
+}
+
+@media screen and (orientation: landscape) and (max-height: 500px) {
+
+  .objective{
+    top:10px;
+    left:50%;
+    transform:translateX(-50%);
+
+    width:92%;
+    max-width:520px;
+
+    padding:10px 14px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    gap:15px;
+  }
+
+  .objective h3,
+  .objective h4{
+    font-size:18px;
+    margin:0;
+  }
+
+  .objective p,
+  .objective span{
+    font-size:14px;
   }
 
 }

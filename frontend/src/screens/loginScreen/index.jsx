@@ -2,6 +2,7 @@ import "../../styles/auth.css"
 import menuVideo from "../../assets/videos/menuBgVdo.mp4";
 import axios from 'axios'
 import { Link, useNavigate } from "react-router-dom";
+import { showSuccess,showError } from "../../utils/toast";
 
 import { useFormik } from "formik";
 import * as yup from "yup";
@@ -28,7 +29,7 @@ const Login = () => {
         onSubmit: async (values) => {
             try {
                 const response = await axios.post("http://localhost:3000/api/auth/login", values)
-                alert(response.data.message)
+                showSuccess(response.data.message)
                 localStorage.setItem("token", response.data.token)
                 localStorage.setItem("user", JSON.stringify(response.data.user));
                 if (response.data.user.role === "admin") {
@@ -37,7 +38,7 @@ const Login = () => {
                     navigate("/story");
                 }
             } catch (error) {
-                alert(error.response.data.message)
+                showError(error.response.data.message)
             }
         }
     });
@@ -80,7 +81,7 @@ const Login = () => {
                             type="submit"
                             className="authBtn"
                         >
-                            ENTER THE MANSION
+                            Enter The Mansion
                         </button>
                     </form>
                     <div className="authBottom">
