@@ -1,5 +1,4 @@
-import axiosInstance from "../../api/axiosInstance";
-export const saveGame = async (gameData) => {
+import axiosInstance from "./axiosInstance";export const saveGame = async (gameData) => {
     const token = localStorage.getItem("token");
     if (!token) {
         console.log("No Token Found");
