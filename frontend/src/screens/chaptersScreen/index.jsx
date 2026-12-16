@@ -5,12 +5,12 @@ import { Modal, Button } from "react-bootstrap";
 import { loadGame } from "../../api/gameApi";
 import { loadGameState } from "../../features/game/gameSlice";
 
-import "../../styles/ChapterScreen.css";
+import "../../styles/chapterScreen.css";
 import PaymentModal from "../../components/paymentModal";
 import chapter1Img from "../../assets/images/room1.png";
 import chapter2Img from "../../assets/images/room2.png";
 
-import BackButton from "../../components/BackButton";
+import BackButton from "../../components/backButton";
 
 const ChaptersScreen = () => {
   const navigate = useNavigate();
