@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
+import axiosInstance from "../../api/axiosInstance";
 import { Modal, Button } from "react-bootstrap";
 import { FaEye } from "react-icons/fa";
 
@@ -18,8 +18,8 @@ const Chapters = () => {
     try {
       const token = localStorage.getItem("token");
 
-      const res = await axios.get(
-        "http://localhost:3000/api/admin/chapters",
+      const res = await axiosInstance.get(
+        "/api/admin/chapters",
         {
           headers: {
             Authorization: `Bearer ${token}`,

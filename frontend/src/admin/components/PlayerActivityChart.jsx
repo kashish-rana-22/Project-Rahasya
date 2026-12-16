@@ -1,8 +1,7 @@
 import { ResponsiveContainer, BarChart, Bar, CartesianGrid, XAxis, YAxis, Tooltip, Cell } from "recharts";
 
 import { useEffect, useState } from "react";
-import axios from "axios";
-
+import axiosInstance from "../../api/axiosInstance";
 const PlayerActivityChart = () => {
   const [data, setData] = useState([]);
   useEffect(() => {
@@ -13,8 +12,8 @@ const PlayerActivityChart = () => {
     try {
       const token = localStorage.getItem("token");
 
-      const res = await axios.get(
-        "http://localhost:3000/api/admin/player-activity",
+      const res = await axiosInstance.get(
+        "/api/admin/player-activity",
         {
           headers: {
             Authorization: `Bearer ${token}`,

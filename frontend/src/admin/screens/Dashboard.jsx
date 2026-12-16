@@ -5,8 +5,7 @@ import "../../admin/styles/dashboard.css";
 import PlayerActivityChart from "../components/PlayerActivityChart";
 import DashboardCard from "../components/DashboardCard";
 import { useEffect, useState } from "react";
-import axios from "axios";
-
+import axiosInstance from "../../api/axiosInstance";
 const Dashboard = () => {
   const [stats, setStats] = useState({ totalPlayers: 0, gamesPlayed: 0, chapters: 0, completion: 0 });
 
@@ -18,8 +17,8 @@ const Dashboard = () => {
     try {
       const token = localStorage.getItem("token");
 
-      const res = await axios.get(
-        "http://localhost:3000/api/admin/dashboard",
+      const res = await axiosInstance.get(
+        "/api/admin/dashboard",
         {
           headers: {
             Authorization: `Bearer ${token}`,

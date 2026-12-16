@@ -1,8 +1,8 @@
 import "../../styles/auth.css"
 import menuVideo from "../../assets/videos/menuBgVdo.mp4";
-import axios from 'axios'
+import axiosInstance from "../../api/axiosInstance";
 import { Link, useNavigate } from "react-router-dom";
-import { showSuccess,showError } from "../../utils/toast";
+import { showSuccess, showError } from "../../utils/toast";
 
 import { useFormik } from "formik";
 import * as yup from "yup";
@@ -28,7 +28,7 @@ const Login = () => {
         }),
         onSubmit: async (values) => {
             try {
-                const response = await axios.post("http://localhost:3000/api/auth/login", values)
+                const response = await axiosInstance.post("/api/auth/login", values);
                 showSuccess(response.data.message)
                 localStorage.setItem("token", response.data.token)
                 localStorage.setItem("user", JSON.stringify(response.data.user));

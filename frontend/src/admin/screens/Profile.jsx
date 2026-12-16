@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
+import axiosInstance from "../../api/axiosInstance";
 import { Card, Form, Button, Spinner } from "react-bootstrap";
 import { FaUserCircle } from "react-icons/fa";
 import { showSuccess, showError } from "../../utils/toast";
@@ -24,8 +24,8 @@ const Profile = () => {
     try {
       const token = localStorage.getItem("token");
 
-      const res = await axios.get(
-        "http://localhost:3000/api/admin/profile",
+      const res = await axiosInstance.get(
+        "/api/admin/profile",
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -60,8 +60,8 @@ const Profile = () => {
 
       const token = localStorage.getItem("token");
 
-      await axios.put(
-        "http://localhost:3000/api/admin/profile",
+      await axiosInstance.put(
+        "/api/admin/profile",
         formData,
         {
           headers: {

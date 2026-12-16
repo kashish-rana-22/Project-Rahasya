@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
-import axios from "axios";
 import {FaSearch,FaEye,FaStar,FaComments,FaChartLine,FaCalendarAlt} from "react-icons/fa";
 
 import {Modal,Button,Form,Row,Col} from "react-bootstrap";
 
 import "../styles/feedbacks.css";
+import axiosInstance from "../../api/axiosInstance";
 
 const Feedbacks = () => {
 
@@ -24,8 +24,8 @@ const Feedbacks = () => {
 
       const token = localStorage.getItem("token");
 
-      const res = await axios.get(
-        "http://localhost:3000/api/admin/feedbacks",
+      const res = await axiosInstance.get(
+        "/api/admin/feedbacks",
         {
           headers: {
             Authorization: `Bearer ${token}`,

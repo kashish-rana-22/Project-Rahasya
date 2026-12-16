@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import axios from "axios";
+import axiosInstance from "../../api/axiosInstance";
 import { Modal, Button } from "react-bootstrap";
 
 const PaymentModal = ({ show, onClose, onPaymentSuccess }) => {
@@ -22,8 +22,8 @@ const PaymentModal = ({ show, onClose, onPaymentSuccess }) => {
         try {
             const token = localStorage.getItem("token");
 
-            const response = await axios.post(
-                "http://localhost:3000/api/payment/create-order",
+            const response = await axiosInstance.post(
+                "/api/payment/create-order",
                 {},
                 {
                     headers: {

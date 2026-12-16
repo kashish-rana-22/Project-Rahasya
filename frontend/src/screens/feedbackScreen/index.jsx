@@ -1,6 +1,5 @@
 import { useFormik } from "formik";
-import axios from "axios";
-
+import axiosInstance from "../../api/axiosInstance";
 import FormField from "../../components/formField";
 import feedbackFields from "./field";
 import feedbackSchema from "./validation";
@@ -22,8 +21,8 @@ const FeedbackScreen = () => {
             try {
 
                 const token = localStorage.getItem("token");
-                const res = await axios.post(
-                    "http://localhost:3000/api/game/feedback",
+                const res = await axiosInstance.post(
+                    "/api/game/feedback",
                     values,
                     {
                         headers: {

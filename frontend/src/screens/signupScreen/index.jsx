@@ -1,4 +1,4 @@
-import axios from 'axios'
+import axiosInstance from "../../api/axiosInstance";
 import "../../styles/auth.css";
 import menuVideo from "../../assets/videos/menuBgVdo.mp4";
 import { showSuccess,showError } from "../../utils/toast";
@@ -43,7 +43,7 @@ const Signup = () => {
         }),
         onSubmit: async(values) => {
             try{
-                const response=await axios.post("http://localhost:3000/api/auth/signup",values)
+                const response=await axiosInstance.post("/api/auth/signup",values)
                 console.log(response.data)
                 navigate('/login')
                 showSuccess("Signup Successfull")

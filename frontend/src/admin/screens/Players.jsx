@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
 import { FaEye, FaTrash, FaSearch } from "react-icons/fa";
 import "../styles/players.css";
+import axiosInstance from "../../api/axiosInstance";
 
 const Players = () => {
 
@@ -15,8 +15,8 @@ const Players = () => {
     const fetchPlayers = async () => {
         try {
             const token = localStorage.getItem("token");
-            const res = await axios.get(
-                "http://localhost:3000/api/admin/players",
+            const res = await axiosInstance.get(
+                "/api/admin/players",
                 {
                     headers: {
                         Authorization: `Bearer ${token}`
@@ -59,8 +59,8 @@ const Players = () => {
             if (!confirmDelete) return;
 
             const token = localStorage.getItem("token")
-            await axios.delete(
-                `http://localhost:3000/api/admin/player/${id}`,
+            await axiosInstance.delete(
+                `/api/admin/player/${id}`,
                 {
                     headers: {
                         Authorization: `bearer ${token}`
