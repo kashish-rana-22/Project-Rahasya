@@ -13,7 +13,7 @@ import { LoadingScreen } from "./screens/loadingScreen";
 import Chapter1 from "./screens/chapters/Chapter1";
 import Chapter1Game from "./screens/game/Chapter1Game.jsx";
 
-import Chapter2 from "./screens/chapters/chapter2.jsx";
+import Chapter2 from "./screens/chapters/Chapter2.jsx";
 import Chapter2Game from "./screens/game/Chapter2Game.jsx";
 
 import AdminLayout from "./admin/components/AdminLayout.jsx"
