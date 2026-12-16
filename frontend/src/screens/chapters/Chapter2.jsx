@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import "../../styles/ChaptersStyles/Chapter1.css";
+import "../../styles/chaptersStyles/Chapter1.css";
 import BackButton from "../../components/backButton"
 
 const Chapter2 = () => {
