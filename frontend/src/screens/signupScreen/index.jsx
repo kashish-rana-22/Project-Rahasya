@@ -8,7 +8,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useFormik } from "formik";
 import * as yup from "yup";
 
-import FormField from "../../components/formField/index.jsx";
+import FormField from "../../components/formField";
 import { signupFields } from "./signupFields";
 
 const Signup = () => {

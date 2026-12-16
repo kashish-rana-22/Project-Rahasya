@@ -7,7 +7,7 @@ import { showSuccess,showError } from "../../utils/toast";
 import { useFormik } from "formik";
 import * as yup from "yup";
 
-import FormField from "../../components/FormField";
+import FormField from "../../components/formField";
 import { loginFields } from "./loginFields";
 
 const Login = () => {
