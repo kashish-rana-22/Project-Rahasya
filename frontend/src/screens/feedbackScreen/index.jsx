@@ -1,7 +1,7 @@
 import { useFormik } from "formik";
 import axios from "axios";
 
-import FormField from "../../components/FormField";
+import FormField from "../../components/formField";
 import feedbackFields from "./field";
 import feedbackSchema from "./validation";
 import BackButton from "../../components/backButton"
